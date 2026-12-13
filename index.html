@@ -3,125 +3,946 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ian Hardenburgh's Websume</title>
-  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-  <link href="https://fonts.googleapis.com/css?family=Inter" rel="stylesheet" type="text/css">
+  <meta name="theme-color" content="#E3CBB1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#423938" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <title>Ian Hardenburgh — Business Leader in AI &amp; Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <style>
-    .bd-placeholder-img {font-size: 1.125rem; text-anchor: middle; -webkit-user-select: none; -moz-user-select: none; user-select: none;}
-    @media (min-width: 768px) {.bd-placeholder-img-lg {font-size: 3.5rem;}}
-    .b-example-divider {width: 100%; height: 3rem; background-color: rgba(0, 0, 0, .1); border: solid rgba(0, 0, 0, .15); border-width: 1px 0; box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);}
-    .b-example-vr {flex-shrink: 0; width: 1.5rem; height: 100vh;}
-    .bi {vertical-align: -.125em; fill: currentColor;}
-    .nav-scroller {position: relative; z-index: 2; height: 2.75rem; overflow-y: hidden;}
-    .nav-scroller .nav {display: flex; flex-wrap: nowrap; padding-bottom: 1rem; margin-top: -1px; overflow-x: auto; text-align: center; white-space: nowrap; -webkit-overflow-scrolling: touch;}
-    .btn-bd-primary {
-      --bd-violet-bg: #712cf9;
-      --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
-      --bs-btn-font-weight: 600;
-      --bs-btn-color: var(--bs-white);
-      --bs-btn-bg: var(--bd-violet-bg);
-      --bs-btn-border-color: var(--bd-violet-bg);
-      --bs-btn-hover-color: var(--bs-white);
-      --bs-btn-hover-bg: #6528e0;
-      --bs-btn-hover-border-color: #6528e0;
-      --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
-      --bs-btn-active-color: var(--bs-btn-hover-color);
-      --bs-btn-active-bg: #5a23c8;
-      --bs-btn-active-border-color: #5a23c8;}
-    .bd-mode-toggle {z-index: 1500;}
-    .bd-mode-toggle .dropdown-menu .active .bi {display: block !important;}
+    :root {
+      color-scheme: light dark;
+      --color-paper-light: #E3CBB1;
+      --color-paper-surface: #CFB8A3;
+      --color-ink-black: #423938;
+      --color-litho-charcoal: #4B423F;
+      --color-litho-slate: #4B423F;
+      --color-litho-muted-dark: #CFB8A3;
+      --color-border-light: #968679;
+      --color-border-dark: #685C54;
+      --paper: var(--color-paper-light);
+      --surface: var(--color-paper-surface);
+      --ink: var(--color-ink-black);
+      --muted: var(--color-litho-slate);
+      --line: var(--color-border-light);
+      --accent: var(--color-ink-black);
+      --accent-hover: var(--color-litho-charcoal);
+      --accent-soft: var(--color-paper-surface);
+      --on-accent: var(--color-paper-light);
+      --link: var(--color-ink-black);
+      --link-hover: var(--color-litho-slate);
+      --hero-surface: var(--color-ink-black);
+      --scrollbar-thumb: #82746A;
+      --scrollbar-track: var(--color-paper-surface);
+      --font-display: "Plus Jakarta Sans", sans-serif;
+      --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", Consolas, monospace;
+      --radius-sm: 0.35rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.65rem;
+      --target-size: 24px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: var(--color-ink-black);
+        --surface: var(--color-litho-charcoal);
+        --ink: var(--color-paper-light);
+        --muted: var(--color-litho-muted-dark);
+        --line: var(--color-border-dark);
+        --accent: var(--color-paper-light);
+        --accent-hover: var(--color-paper-surface);
+        --accent-soft: var(--color-border-dark);
+        --on-accent: var(--color-ink-black);
+        --link: var(--color-paper-light);
+        --link-hover: var(--color-paper-surface);
+        --scrollbar-thumb: #685C54;
+        --scrollbar-track: var(--color-litho-charcoal);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --paper: light-dark(var(--color-paper-light), var(--color-ink-black));
+        --surface: light-dark(var(--color-paper-surface), var(--color-litho-charcoal));
+        --ink: light-dark(var(--color-ink-black), var(--color-paper-light));
+        --muted: light-dark(var(--color-litho-slate), var(--color-litho-muted-dark));
+        --line: light-dark(var(--color-border-light), var(--color-border-dark));
+        --accent: light-dark(var(--color-ink-black), var(--color-paper-light));
+        --accent-hover: light-dark(var(--color-litho-charcoal), var(--color-paper-surface));
+        --accent-soft: light-dark(var(--color-paper-surface), var(--color-border-dark));
+        --on-accent: light-dark(var(--color-paper-light), var(--color-ink-black));
+        --link: light-dark(var(--color-ink-black), var(--color-paper-light));
+        --link-hover: light-dark(var(--color-litho-slate), var(--color-paper-surface));
+        --scrollbar-thumb: light-dark(#82746A, #685C54);
+        --scrollbar-track: light-dark(var(--color-paper-surface), var(--color-litho-charcoal));
+      }
+    }
+
+    @media (pointer: coarse) {
+      :root { --target-size: 44px; }
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.6 var(--font-sans);
+      font-size-adjust: from-font;
+      overflow-wrap: break-word;
+    }
+
+    code, pre, time { font-family: var(--font-mono); }
+
+    ::selection { background: var(--accent); color: var(--on-accent); }
+    a { color: var(--link); overflow-wrap: anywhere; }
+    a:hover { color: var(--link-hover); }
+    :where(a, button, [tabindex]):focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    h1, h2, h3, p { margin-block-start: 0; }
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .shell {
+      inline-size: min(100% - 3rem, 1120px);
+      margin-inline: auto;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      z-index: 100;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-block-end: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    @supports (background: color-mix(in oklab, black 85%, transparent)) {
+      .site-header {
+        background: color-mix(in oklab, var(--paper) 88%, transparent);
+        backdrop-filter: blur(10px);
+      }
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+      padding-block: 0.85rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--target-size);
+      color: var(--ink);
+      font: 700 0.95rem/1.15 var(--font-display);
+      letter-spacing: 0.03em;
+      text-decoration: none;
+    }
+
+    nav { scroll-target-group: auto; }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.15rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    nav a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--target-size);
+      padding-inline: 0.15rem;
+      border-block-end: 2px solid transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 150ms ease-out, border-color 150ms ease-out;
+    }
+
+    nav a:hover { color: var(--ink); }
+    nav a:is(:target-current, .target-current) {
+      border-block-end-color: currentcolor;
+      color: var(--ink);
+    }
+
+    .hero {
+      color-scheme: dark only;
+      --ink: var(--color-paper-light);
+      --muted: var(--color-litho-muted-dark);
+      --surface: var(--color-litho-charcoal);
+      --line: var(--color-border-dark);
+      --accent: var(--color-paper-light);
+      --accent-hover: var(--color-paper-surface);
+      --accent-soft: var(--color-border-dark);
+      --on-accent: var(--color-ink-black);
+      --link: var(--color-paper-light);
+      --link-hover: var(--color-paper-surface);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin-block: 2rem clamp(2.5rem, 5vw, 3.5rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.8fr);
+      align-items: center;
+      gap: clamp(2rem, 6vw, 5rem);
+      padding: clamp(2rem, 5vw, 4.5rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--hero-surface);
+      color: var(--ink);
+      accent-color: var(--accent);
+    }
+
+    .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.2rem 0.6rem;
+      margin-block-end: 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .eyebrow a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: var(--target-size);
+      color: var(--link);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    h1 {
+      max-inline-size: 18ch;
+      margin-block-end: 1.1rem;
+      font: 700 clamp(2.5rem, 4.3vw, 4.5rem)/1.12 var(--font-display);
+      letter-spacing: -0.025em;
+    }
+
+    .hero-subtitle {
+      margin-block: -0.35rem 1.25rem;
+      color: var(--link);
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 500;
+    }
+
+    .intro {
+      max-inline-size: 62ch;
+      margin-block-end: 1.8rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    .button {
+      display: inline-flex;
+      min-block-size: max(2.9rem, var(--target-size));
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.15rem;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--on-accent);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 150ms ease-out, color 150ms ease-out, scale 150ms ease-out;
+    }
+
+    .button svg {
+      inline-size: 1em;
+      block-size: 1em;
+      margin-inline-start: 0.5em;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    .button:hover { background: var(--accent-hover); color: var(--on-accent); }
+    .button:active { scale: 0.97; }
+    .button.secondary { background: transparent; color: var(--accent); }
+    .button.secondary:hover { background: var(--accent-soft); color: var(--accent); }
+
+    .profile-card {
+      position: relative;
+      padding: clamp(1.5rem, 4vw, 2.2rem);
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .profile-card::before {
+      position: absolute;
+      inset-block-start: -0.45rem;
+      inset-inline-start: 1.5rem;
+      inline-size: 3rem;
+      block-size: 0.25rem;
+      background: var(--accent);
+      content: "";
+    }
+
+    .profile-card h2 {
+      margin-block-end: 1.5rem;
+      font: 600 1.35rem/1.2 var(--font-sans);
+    }
+
+    .stat {
+      display: grid;
+      grid-template-columns: 3.25rem 1fr;
+      align-items: baseline;
+      gap: 0.75rem;
+      padding-block: 0.85rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat strong { color: var(--link); font-size: 1.35rem; }
+    .stat span { color: var(--muted); font-size: 0.9rem; }
+
+    .section {
+      padding-block: clamp(3.5rem, 7vw, 5.5rem);
+      border-block-start: 1px solid var(--line);
+      scroll-margin-top: 4.5rem;
+    }
+
+    .deferred-section {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 24rem;
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(170px, 0.65fr) minmax(0, 1.35fr);
+      gap: 1.5rem 3rem;
+      margin-block-end: 2.5rem;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font: 700 clamp(2.15rem, 3.5vw, 3rem)/1.15 var(--font-display);
+      letter-spacing: -0.025em;
+    }
+
+    .section-heading h2::after {
+      display: block;
+      inline-size: 2.5rem;
+      block-size: 3px;
+      margin-block-start: 1rem;
+      border-block-start: 3px solid var(--accent);
+      background: var(--accent);
+      content: "";
+    }
+
+    .section-heading p {
+      max-inline-size: 58ch;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .timeline { border-top: 1px solid var(--line); }
+
+    .role {
+      display: grid;
+      grid-template-columns: minmax(155px, 0.45fr) minmax(0, 1.55fr);
+      gap: 1rem 3rem;
+      padding-block: 1.7rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .role time {
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .role h3 {
+      margin-block-end: 0.35rem;
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+
+    .role p { max-inline-size: 72ch; margin: 0; color: var(--muted); }
+    .role h3 a, .project-card h3 a, .small-role h3 a {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .ext-icon {
+      display: inline-block;
+      inline-size: 0.85em;
+      block-size: 0.85em;
+      margin-inline-start: 0.25em;
+      vertical-align: -0.08em;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.75;
+    }
+
+    .supporting-roles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      gap: 1rem;
+      margin-block-start: 1rem;
+    }
+
+    .small-role, .skill-group {
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 0.35rem;
+      background: var(--surface);
+    }
+
+    .small-role p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .small-role h3, .skill-group h3 { margin-block-end: 0.35rem; font-size: 1rem; }
+    .small-role time { color: var(--muted); font-size: 0.85rem; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 1rem;
+    }
+
+    .skills-stack {
+      display: grid;
+      align-content: start;
+      gap: 1rem;
+    }
+
+    .skill-group {
+      border-block-start: 3px solid var(--accent);
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    }
+
+    .skill-group h3 {
+      margin-block-end: 0.75rem;
+      color: var(--ink);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tag-list li {
+      padding: 0.22rem 0.55rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.35;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: minmax(155px, 0.45fr) minmax(0, 1.55fr);
+      gap: 1rem 3rem;
+      align-items: start;
+      padding-block: 1.7rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .project-card h3 a {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .project-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .projects-grid {
+      border-top: 1px solid var(--line);
+    }
+
+    .projects-grid .project-card {
+      max-inline-size: none;
+    }
+
+    .education {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 1rem;
+    }
+
+    .education article {
+      padding: 1.4rem;
+      border: 1px solid var(--line);
+      border-inline-start: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: var(--surface);
+    }
+
+    .education h3 { margin-block-end: 0.4rem; font-size: 1rem; }
+    .education p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .certificates {
+      margin-block-start: 1.25rem;
+    }
+    .certificates > h3 {
+      margin-block-end: 0.75rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .certificate-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 0.65rem;
+    }
+    .certificate-list article {
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--line);
+      border-inline-start: 2px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: color-mix(in srgb, var(--surface) 65%, transparent);
+    }
+    .certificate-list h4 {
+      margin-block-end: 0.35rem;
+      font-size: 0.85rem;
+      line-height: 1.35;
+    }
+    .certificate-list p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.55;
+    }
+
+    footer {
+      padding-block: 2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    footer .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .shell { inline-size: min(100% - 2rem, 1120px); }
+      .hero, .section-heading, .role, .project-card { grid-template-columns: 1fr; }
+      .hero { gap: 2.5rem; margin-block-start: 1.25rem; }
+      .role, .project-card { gap: 0.45rem; padding-block: 1.25rem; }
+      .header-inner { align-items: flex-start; }
+      nav { inline-size: 100%; }
+      nav ul { gap: 0.25rem 0.95rem; }
+    }
+
+    @page {
+      size: Letter;
+      margin: 0.55in;
+    }
+
+    @media print {
+      :root, .hero {
+        color-scheme: light;
+        --paper: var(--color-paper-light);
+        --surface: var(--color-paper-surface);
+        --ink: var(--color-ink-black);
+        --muted: var(--color-litho-slate);
+        --line: var(--color-border-light);
+        --accent: var(--color-ink-black);
+        --accent-hover: var(--color-litho-charcoal);
+        --accent-soft: var(--color-paper-surface);
+        --on-accent: var(--color-paper-light);
+        --link: var(--color-ink-black);
+        --link-hover: var(--color-litho-charcoal);
+        --hero-surface: var(--color-paper-light);
+      }
+
+      body {
+        background: var(--color-paper-light);
+        font-size: 10pt;
+        line-height: 1.4;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .shell { inline-size: 100%; max-inline-size: none; }
+      .site-header { position: static; border: 0; background: transparent; backdrop-filter: none; }
+      .header-inner { padding-block: 0 0.5rem; }
+      .skip-link, nav, .actions, .ext-icon { display: none; }
+      .deferred-section { content-visibility: visible; }
+
+      .hero {
+        grid-template-columns: minmax(0, 1.5fr) minmax(190px, 0.8fr);
+        gap: 1.2rem;
+        margin: 0;
+        padding: 1.1rem;
+        border: 1px solid var(--line);
+        border-radius: 0.25rem;
+        background: var(--hero-surface);
+        box-shadow: none;
+      }
+
+      h1 { max-inline-size: 18ch; font-size: 27pt; }
+      .section-heading h2 { font-family: var(--font-sans); }
+      .hero-subtitle { margin-block: -0.4rem 0.7rem; font-size: 12pt; }
+      .intro { font-size: 10pt; }
+      .profile-card { padding: 1rem; box-shadow: none; }
+      .profile-card h2 { font-size: 12pt; }
+      .stat { grid-template-columns: 2.5rem 1fr; gap: 0.5rem; padding-block: 0.5rem; }
+      .stat strong { font-size: 12pt; }
+      .stat span, .role time, .education p { font-size: 8.5pt; }
+
+      .section { padding-block: 1rem; }
+      .section-heading { gap: 0.5rem 1.5rem; margin-block-end: 1rem; }
+      .section-heading h2 { font-size: 20pt; }
+      .section-heading h2::after { margin-block-start: 0.5rem; }
+      .role { gap: 0.4rem 1.5rem; padding-block: 0.7rem; }
+      .project-card { grid-template-columns: minmax(155px, 0.45fr) minmax(0, 1.55fr); gap: 0.4rem 1.5rem; padding-block: 0.7rem; border-bottom: 1px solid var(--line); }
+      .role h3 { font-size: 10pt; }
+      .role p, .small-role p, .project-card p { font-size: 8.5pt; }
+      .supporting-roles { gap: 0.5rem; margin-block-start: 0.5rem; }
+      .small-role, .skill-group { padding: 0.65rem; box-shadow: none; }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+      .education { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+      .education article { padding: 0.8rem; }
+      .certificates { margin-block-start: 0.7rem; }
+      .certificates > h3 { margin-block-end: 0.4rem; font-size: 8pt; }
+      .certificate-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+      .certificate-list article { padding: 0.55rem; }
+      .certificate-list h4 { font-size: 8pt; }
+      .certificate-list p { font-size: 7.5pt; }
+      .tag-list li { padding: 0.12rem 0.4rem; font-size: 8.5pt; }
+      .project-card { max-inline-size: none; padding: 0.8rem; box-shadow: none; break-inside: avoid; }
+      .project-card h3 { font-size: 10pt; }
+      .role, .small-role, .skill-group, .education article, .profile-card, .project-card { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+      footer { padding-block: 0.8rem 0; }
+    }
+
+    @media (forced-colors: active) {
+      :root, .hero {
+        --paper: Canvas;
+        --surface: Canvas;
+        --ink: CanvasText;
+        --muted: CanvasText;
+        --line: CanvasText;
+        --accent: Highlight;
+        --accent-hover: Highlight;
+        --accent-soft: Canvas;
+        --on-accent: HighlightText;
+        --link: LinkText;
+        --link-hover: LinkText;
+        --hero-surface: Canvas;
+      }
+
+      .hero { border: 1px solid CanvasText; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
-<body style="font-family: Inter, Roboto, Helvetica, Arial;">
-  <svg xmlns="http://www.w3.org/2000/svg" class="d-none"><symbol id="check2" viewBox="0 0 16 16"><path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/></symbol>
-    <symbol id="circle-half" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1v14zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16z"/></symbol>
-    <symbol id="moon-stars-fill" viewBox="0 0 16 16">
-      <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
-      <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"/>
-    </symbol>
-    <symbol id="sun-fill" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/></symbol>
-  </svg>
-  <main>
-    <div class="container py-4">
-      <header class="pb-3 mb-4 border-bottom">
-        <a href="/" class="d-flex align-items-center text-body-emphasis text-decoration-none"><span class="fs-3">Ian Hardenburgh</span></a>
-        <small class="text-muted">New York, NY | +1 (646) 854-9335 | <a href="mailto:ian@hardenburgh.me?subject=Contacting Ian" target="_newtab">ian@hardenburgh.me</a></small>
-      </header>
-      <div class="p-4 mb-4 bg-body-tertiary rounded-3">
-        <div class="container-fluid py-2">
-          <h1 class="display-6 fw-bold" style="margin-bottom: 20px">About Me</h1>
-          <p class="col-md-12 fs-4">I am an analytics leader and MBA with 25+ years of experience and I have a passion for how data informs decisions. I design and deliver end-to-end analytics solutions and have led data modernization and digital transformation efforts, replacing legacy environments with scalable, well-governed platforms built for advanced analytics and AI. In my own work, I apply generative AI to speed up analysis, automate reporting and surface insights faster. I lead teams with Agile, Lean and Six Sigma principles to build an accountable, results-driven culture.</p>
-          <a class="btn btn-primary btn-md" target="_newtab" href="resume.pdf">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16">
-              <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/>
-              <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/>
-            </svg> Resume 
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-file-pdf-fill" viewBox="0 0 16 16">
-              <path d="M5.523 10.424q.21-.124.459-.238a8 8 0 0 1-.45.606c-.28.337-.498.516-.635.572l-.035.012a.3.3 0 0 1-.026-.044c-.056-.11-.054-.216.04-.36.106-.165.319-.354.647-.548m2.455-1.647q-.178.037-.356.078a21 21 0 0 0 .5-1.05 12 12 0 0 0 .51.858q-.326.048-.654.114m2.525.939a4 4 0 0 1-.435-.41q.344.007.612.054c.317.057.466.147.518.209a.1.1 0 0 1 .026.064.44.44 0 0 1-.06.2.3.3 0 0 1-.094.124.1.1 0 0 1-.069.015c-.09-.003-.258-.066-.498-.256M8.278 4.97c-.04.244-.108.524-.2.829a5 5 0 0 1-.089-.346c-.076-.353-.087-.63-.046-.822.038-.177.11-.248.196-.283a.5.5 0 0 1 .145-.04c.013.03.028.092.032.198q.008.183-.038.465z"/>
-              <path fill-rule="evenodd" d="M4 0h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2m.165 11.668c.09.18.23.343.438.419.207.075.412.04.58-.03.318-.13.635-.436.926-.786.333-.401.683-.927 1.021-1.51a11.6 11.6 0 0 1 1.997-.406c.3.383.61.713.91.95.28.22.603.403.934.417a.86.86 0 0 0 .51-.138c.155-.101.27-.247.354-.416.09-.181.145-.37.138-.563a.84.84 0 0 0-.2-.518c-.226-.27-.596-.4-.96-.465a5.8 5.8 0 0 0-1.335-.05 11 11 0 0 1-.98-1.686c.25-.66.437-1.284.52-1.794.036-.218.055-.426.048-.614a1.24 1.24 0 0 0-.127-.538.7.7 0 0 0-.477-.365c-.202-.043-.41 0-.601.077-.377.15-.576.47-.651.823-.073.34-.04.736.046 1.136.088.406.238.848.43 1.295a20 20 0 0 1-1.062 2.227 7.7 7.7 0 0 0-1.482.645c-.37.22-.699.48-.897.787-.21.326-.275.714-.08 1.103"/>
-            </svg>
+<body>
+  <a class="skip-link visually-hidden" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#about">Ian Hardenburgh</a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about" aria-current="false">About</a></li>
+          <li><a href="#experience" aria-current="false">Experience</a></li>
+          <li><a href="#education" aria-current="false">Education</a></li>
+          <li><a href="#expertise" aria-current="false">Expertise</a></li>
+          <li><a href="#projects" aria-current="false">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="shell hero" id="about" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">
+          <span>+1 (646) 854-9335</span>
+          <span aria-hidden="true">·</span>
+          <a href="mailto:ian@hardenburgh.me?subject=Websume">ian@hardenburgh.me</a>
+          <span aria-hidden="true">·</span>
+          <span>New York, NY</span>
+        </p>
+        <h1 id="page-title">Business Leader in AI &amp; Analytics</h1>
+        <p class="hero-subtitle">Contributing app developer in my spare time</p>
+        <p class="intro">I’m an analytics leader with an MBA and 25+ years of experience helping organizations get more from their data. I modernize digital environments, building scalable, well-governed platforms that use AI to create business value. I draw on Agile, Lean and Six Sigma to help teams deliver measurable results. I also stay hands-on as an open-source app developer and GitHub contributor.</p>
+        <div class="actions">
+          <a class="button" href="websume.pdf" download>Resume
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v9m0 0 3-3m-3 3-3-3M2 12.5v2h12v-2"/></svg>
           </a>
         </div>
       </div>
-      <div class="row align-items-md-stretch">
-        <div class="col-md-12">
-          <div class="h-100 p-4 text-bg-dark rounded-3">
-            <h1 class="display-6 fw-bold">Experience</h1>
-            <p><h4>Sr. Manager of Data & Analytics at <a href="https://www.unitedrentals.com/" target="_newtab" style="color:white;">United Rentals</a> (2020 - Present)</h4></p>
-            <p>• Manage team of several analysts by way of running daily scrums, conducting regular peer code reviews and by practicing situational leadership<br>• Use traditional business intelligence (e.g., data visualization) techniques, as well as augmented BI, to transform raw data into actionable insights that enables business stakeholders to make better data-driven decisions<br>• Manage web analytics program aimed at collecting and measuring digital customer data to understand website traffic, user behavior and campaign effectiveness<br>• Design, develop and document end user data applications on DevOps/DataOps platforms using CI/CD pipelines<br>• Employ master data management and data governance best practices<br>• Evangelize for the use of analytics as a competitive advantage in today’s AI-powered world, as well as for basic data literacy among peers</p>
-            <p><h4>Expert at <a href="https://www.newtonx.com/" target="_newtab" style="color:white;">NewtonX</a> (2017 - Present)</h4></p>
-            <p>Provide expert consultation, mostly in respect to analytics and information technology.  "NewtonX connects domain experts through their proprietary AI-powered knowledge access platform, used by some of today's largest Fortune 500 companies (e.g., Microsoft and P&G).”</p>
-            <p><h4>Director of Analytics & Data Architecture at <a href="https://www.stargrouplp.com/" target="_newtab" style="color:white;">Star Group</a> (2004 - 2020)</h4></p>
-            <p>• Designed and managed organization's analytics, data management and business reporting programs<br>• Led diverse centralized analytics team composed of data engineers, BI analysts, quants, data scientists and software developers<br>• Migrated legacy data warehouse, BI and statistical software to an modern-day cloud architecture (at a lower total cost of ownership) that was ideal for petabyte scale big data, data visualization and MLOps</p>
-            <p><h4>Council Member at <a href="https://glginsights.com/" target="_newtab" style="color:white;">GLG</a> (2019 - 2020)</h4></p>
-            <p>Provided expert consultation on matters of analytics, finance, information technology and project management.  "GLG is the world’s leading platform connecting business to insight so clients in every sector can interact with experts to gain answers to their toughest questions.”</p>
-            <p><h4>Freelance Writer (Big Data & Cloud Solutions Architecture) at <a href="http://www.cbsinteractive.com" target="_newtab" style="color:white;">CBS Interactive</a> (2011 - 2012)</h4></p>
-            <p>Published for CBS's <a href="https://www.techrepublic.com/" target="_newtab" style="color:white;">TechRepublic</a> and <a href="https://www.zdnet.com/" target="_newtab" style="color:white;">ZDNet</a> trades at the inception of the big data and IaaS/PaaS/SaaS cloud movements.</p>
+      <aside class="profile-card" aria-label="Career highlights">
+        <h2>Me at a glance</h2>
+        <div class="stat"><strong>25+</strong><span>years in analytics, business and technology</span></div>
+        <div class="stat"><strong>3.94</strong><span>cumulative MBA GPA</span></div>
+        <div class="stat"><strong>AI</strong><span>obsessed</span></div>
+      </aside>
+    </section>
+
+    <section class="section deferred-section" id="experience" aria-labelledby="experience-title">
+      <div class="shell">
+        <div class="section-heading">
+          <h2 id="experience-title">Experience</h2>
+          <p>Building analytics capabilities from the ground up: leading teams, modernizing platforms and connecting technical work to business outcomes.</p>
+        </div>
+        <div class="timeline">
+          <article class="role">
+            <time>2020 — Present</time>
+            <div>
+              <h3>Senior Manager of Data &amp; Analytics · <a href="https://www.unitedrentals.com/" target="_blank" rel="noopener noreferrer">United Rentals<svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7m0-7L6 10"></path></svg><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+              <p>Lead analysts and deliver business intelligence, governed data applications and CI/CD-enabled products. Champion data evangelization and AI-powered analytics.</p>
+            </div>
+          </article>
+          <article class="role">
+            <time>2004 — 2020</time>
+            <div>
+              <h3>Director of Analytics &amp; Data Architecture · <a href="https://www.stargrouplp.com/" target="_blank" rel="noopener noreferrer">Star Group<svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7m0-7L6 10"></path></svg><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+              <p>Led a multidisciplinary analytics team and modernized legacy data warehouse, BI and statistical platforms into a scalable cloud architecture.</p>
+            </div>
+          </article>
+        </div>
+        <div class="supporting-roles" aria-label="Additional experience">
+          <article class="small-role">
+            <h3>Expert · <a href="https://www.newtonx.com/" target="_blank" rel="noopener noreferrer">NewtonX<svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7m0-7L6 10"></path></svg><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+            <time>2017 — Present</time>
+            <p>Consultation in analytics and information technology.</p>
+          </article>
+          <article class="small-role">
+            <h3>Council Member · <a href="https://glginsights.com/" target="_blank" rel="noopener noreferrer">GLG<svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7m0-7L6 10"></path></svg><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+            <time>2019 — 2020</time>
+            <p>Consultation on analytics, finance, IT and project management.</p>
+          </article>
+          <article class="small-role">
+            <h3>Freelance Writer · CBS Interactive</h3>
+            <time>2011 — 2012</time>
+            <p>Big data and cloud architecture writer for TechRepublic and ZDNET.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section deferred-section" id="education" aria-labelledby="education-title">
+      <div class="shell">
+        <div class="section-heading">
+          <h2 id="education-title">Education</h2>
+          <p>Graduate study in business, with specializations in analytics and finance.</p>
+        </div>
+        <div class="education">
+          <article>
+            <h3>MBA · Whitman School of Management, Syracuse University</h3>
+            <p>2019 · Graduated with honors with a 3.941 cumulative GPA.</p>
+          </article>
+          <article>
+            <h3>Beta Gamma Sigma</h3>
+            <p>2019 · Inducted into international business school honor society.</p>
+          </article>
+        </div>
+        <div class="certificates">
+          <h3>Certificates</h3>
+          <div class="certificate-list">
+            <article>
+              <h4>DataCamp Data Literacy Professional</h4>
+              <p>2025 · Track included courses on communicating data insights, data culture and data storytelling, along with other fundamental concepts of data literacy.</p>
+            </article>
+            <article>
+              <h4>Google Cloud Digital Leader</h4>
+              <p>2024 · "Validates broad knowledge of cloud concepts and the products, services, tools, features, benefits, and use cases of Google Cloud."</p>
+            </article>
+            <article>
+              <h4>Microsoft Office Specialist: Microsoft Excel</h4>
+              <p>2017 · "This certification demonstrates that you have the skills needed to get the most out of Office by earning a Microsoft Office Specialist (MOS) certification..."</p>
+            </article>
           </div>
         </div>
-        <div class="col-md-12"><div class="p-2"></div></div>
-        <div class="col-md-12">
-          <div class="h-100 p-4 bg-body-tertiary border rounded-3">
-              <h1 class="display-6 fw-bold">Education</h1>
-              <p><h4>MBA, Whitman School of Management, Syracuse University (Graduated June 2019)</h4></p>
-              <p>• Graduated top of class, with honors, earning a cumulative GPA of 3.941<br>• Received a combined GPA of 4.0 in both business analytics and finance concentrations</p>
-              <p><h4>BGS Member, Business School Honor Society (Inducted May 2019)</h4></p>
-              <p>"Founded in 1913, Beta Gamma Sigma is the international business honor society for AACSB-accredited schools, which are the top 5% of business school programs around the world.”</p>
-            </div>
-          </div>
-          <div class="col-md-12"><div class="p-2"></div></div>
-          <div class="col-md-12">
-            <div class="h-100 p-4 text-bg-dark rounded-3">
-              <h1 class="display-6 fw-bold">Certification</h1>
-              <p><h4>DataCamp Data Literacy Professional (2025)</h4></p>
-              <p>Track included courses on anything from communicating data insights to data culture and data storytelling, among other fundamental concepts one might need to be considered data literate.</p>
-              <p><h4>Google Cloud Digital Leader (2024)</h4></p>
-              <p>"Validates broad knowledge of cloud concepts and the products, services, tools, features, benefits, and use cases of Google Cloud.”</p>
-              <p><h4>Microsoft Office Specialist: Microsoft Excel (2017)</h4></p>
-              <p>"This certification demonstrates that you have the skills needed to get the most out of Office by earning a Microsoft Office Specialist (MOS) certification in a specific Office program.”</p>
-            </div>
-          </div>
-          <div class="col-md-12"><div class="p-2"></div></div>
-          <div class="col-md-12">
-            <div class="h-100 p-4 bg-body-tertiary border rounded-3">
-              <h1 class="display-6 fw-bold">Skillset</h1>
-              <p><h4>Analytics</h4></p>
-              <p>Analytics Engineering · AI · Big Data · Business Intelligence · Data Architecture · Data Engineering · Data Evangelization · Data Governance · Data Modeling · Data Science · Data Visualization · Data Warehousing · Machine Learning · Master Data Management · Quantitative Analysis · Statistics · Web Analytics</p>
-              <p><h4>Business</h4></p>
-              <p>Accounting · Corporate Finance · Economics · Financial Planning & Analysis · Industrial Engineering · Management Science · Marketing · Operations & Supply Chain Management · Strategic Management</p>
-              <p><h4>Process</h4></p>
-              <p>Agile · CI/CD · DevOps/DataOps · Kaizen · Kanban · Lean Manufacturing · Scrum · Six Sigma</p>
-              <p><h4>Software</h4></p>
-              <p>Amazon Redshift · Amazon Web Services · BigQuery · Claude · dbt · DuckDB · GitHub · Google Analytics · Google Cloud Platform · Jira · Looker · Microsoft Excel · Microsoft SQL Server · Obsidian · OpenCode · Sigma · Snowflake · Tableau · Vercel</p>
-              <p><h4>Coding</h4></p>
-              <p>CSS · Git · HTML · JavaScript · Markdown · Python · React · SQL · TypeScript</p>
-            </div>
-          </div>
       </div>
-      <!-- <footer class="pt-3 mt-4 text-body-secondary border-top"><small></small></footer> -->
-    </div>
+    </section>
+
+    <section class="section deferred-section" id="expertise" aria-labelledby="expertise-title">
+      <div class="shell">
+        <div class="section-heading">
+          <h2 id="expertise-title">Expertise</h2>
+          <p>Strategic leadership, deep analytics practice and hands-on delivery across modern data and tech platforms.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-group">
+            <h3>Analytics</h3>
+            <ul class="tag-list" role="list">
+              <li>Analytics Engineering</li><li>Artificial Intelligence (AI)</li><li>Big Data</li><li>Business Intelligence (BI)</li><li>Data Architecture</li><li>Data Engineering</li><li>Data Evangelization</li><li>Data Governance</li><li>Data Modeling</li><li>Data Science</li><li>Data Visualization</li><li>Data Warehousing</li><li>Machine Learning</li><li>Master Data Management</li><li>Statistics</li><li>Web Analytics</li>
+            </ul>
+          </article>
+          <article class="skill-group">
+            <h3>Business</h3>
+            <ul class="tag-list" role="list">
+              <li>Accounting</li><li>Corporate Finance</li><li>Economics</li><li>Financial Planning &amp; Analysis (FP&amp;A)</li><li>Industrial Engineering</li><li>Law</li><li>Leadership</li><li>Management Science</li><li>Marketing</li><li>Operations &amp; Supply Chain Management</li><li>Strategic Management</li>
+            </ul>
+          </article>
+          <div class="skills-stack">
+            <article class="skill-group">
+              <h3>Coding</h3>
+              <ul class="tag-list" role="list">
+                <li>CSS</li><li>Git</li><li>Go</li><li>HTML</li><li>JavaScript</li><li>Markdown</li><li>Python</li><li>React</li><li>Rust</li><li>SQL</li><li>TypeScript</li>
+              </ul>
+            </article>
+            <article class="skill-group">
+              <h3>Process</h3>
+              <ul class="tag-list" role="list">
+                <li>Agile</li><li>AI-DLC</li><li>CI/CD</li><li>DevOps</li><li>Kaizen</li><li>Kanban</li><li>Lean Manufacturing</li><li>Scrum</li><li>Six Sigma</li>
+              </ul>
+            </article>
+            <article class="skill-group">
+              <h3>Design</h3>
+              <ul class="tag-list" role="list">
+                <li>Illusion</li><li>Tessellation</li>
+              </ul>
+            </article>
+          </div>
+          <article class="skill-group">
+            <h3>Software</h3>
+            <ul class="tag-list" role="list">
+              <li>Amazon Redshift</li><li>Amazon Web Services (AWS)</li><li>BigQuery</li><li>Claude</li><li>dbt</li><li>DuckDB</li><li>GitHub</li><li>GitHub Copilot</li><li>Google Analytics</li><li>Google Cloud Platform (GCP)</li><li>Jira</li><li>Looker</li><li>Microsoft Excel</li><li>Microsoft SQL Server</li><li>Obsidian</li><li>OpenCode</li><li>PostgreSQL</li><li>Sigma</li><li>Snowflake</li><li>Supabase</li><li>Tableau</li><li>Vercel</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section deferred-section" id="projects" aria-labelledby="projects-title">
+      <div class="shell">
+        <div class="section-heading">
+          <h2 id="projects-title">Projects</h2>
+          <p>GitHub projects I own or contribute to.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <h3><a href="https://github.com/escher-lab" target="_blank" rel="noopener noreferrer">Escher Labs<svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7m0-7L6 10"></path></svg><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+            <p>My GitHub organization.</p>
+          </article>
+          <article class="project-card">
+            <h3><a href="https://github.com/escher-lab/hardenburgh" target="_blank" rel="noopener noreferrer">hardenburgh<svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7m0-7L6 10"></path></svg><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+            <p>The source repository for this websume, freely available under the MIT license.</p>
+          </article>
+          <article class="project-card">
+            <h3><a href="https://github.com/escher-lab/lanxo" target="_blank" rel="noopener noreferrer">lanxo<svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7m0-7L6 10"></path></svg><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+            <p>A fork of GnuCash on a modernized stack with a redesigned GUI.</p>
+          </article>
+          <article class="project-card">
+            <h3><a href="https://github.com/escher-lab/TOpSide" target="_blank" rel="noopener noreferrer">TOpSide<svg class="ext-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7m0-7L6 10"></path></svg><span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+            <p>A reversible Windows 11 control panel that previews proposed changes and their risks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>Ian Hardenburgh · New York, NY</span>
+      <a href="mailto:ian@hardenburgh.me?subject=Websume">ian@hardenburgh.me</a>
+    </div>
+  </footer>
+  <script>
+    const navLinks = document.querySelectorAll("nav a");
+    const setActiveLink = (activeLink) => {
+      navLinks.forEach((link) => {
+        const isCurrent = link === activeLink;
+        link.classList.toggle("target-current", isCurrent);
+        link.setAttribute("aria-current", isCurrent ? "true" : "false");
+      });
+    };
+
+    if (CSS.supports("scroll-target-group: auto")) {
+      const syncAriaCurrent = () => {
+        const currentLink = document.querySelector("nav a:target-current")
+          ?? document.querySelector(`nav a[href="${location.hash || "#about"}"]`);
+        navLinks.forEach((link) => {
+          link.setAttribute("aria-current", link === currentLink ? "true" : "false");
+        });
+      };
+      syncAriaCurrent();
+      requestAnimationFrame(syncAriaCurrent);
+      window.addEventListener("load", syncAriaCurrent, { once: true });
+      document.addEventListener("scrollend", syncAriaCurrent);
+    } else {
+      const sections = document.querySelectorAll("main section[id]");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const match = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+            if (match) setActiveLink(match);
+          });
+        },
+        { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+      );
+      sections.forEach((section) => observer.observe(section));
+    }
+  </script>
 </body>
 </html>
