@@ -237,7 +237,7 @@ export default function App() {
                 className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-md border border-[#DFD8CE] bg-[#F1ECE4] px-3 py-1.5 text-xs font-medium text-[#181615] transition-colors hover:bg-[#E7E0D5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:border-[#2C2825] dark:bg-[#1C1917] dark:text-[#F5F1EB] dark:hover:bg-[#26221F]"
               >
                 <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-                Print Websume
+                Site
               </button>
             </div>
           </div>
@@ -489,7 +489,7 @@ export default function App() {
             const coding = groupMap['Coding'];
             const design = groupMap['Design'];
             const process = groupMap['Process'];
-            const software = groupMap['Software & Cloud'];
+            const software = groupMap['Software'];
 
             const renderSkillCard = (group: SkillGroup, className = '') => (
               <article
@@ -791,7 +791,7 @@ export default function App() {
           >
             <div className="flex items-center justify-between gap-4 border-b border-[#DFD8CE] pb-4 dark:border-[#2C2825]">
               <h3 id="print-modal-title" className="font-display text-lg font-bold">
-                Print Websume
+                Print Site
               </h3>
               <button
                 type="button"
