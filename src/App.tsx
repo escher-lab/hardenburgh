@@ -547,7 +547,7 @@ export default function App() {
               Education
             </h2>
             <p className="mt-3 max-w-[58ch] text-base text-[#433D39] dark:text-[#C9C0B7]">
-              Graduate study in business with specializations in analytics and corporate finance, complemented by cloud and data literacy certifications.
+              Graduate study in business with specializations in analytics and corporate finance, plus professional certifications rooted in data.
             </p>
           </div>
 
@@ -601,7 +601,7 @@ export default function App() {
               Projects
             </h2>
             <p className="mt-3 max-w-[58ch] text-base text-[#433D39] dark:text-[#C9C0B7]">
-              Open-source software and developer tooling built under Escher Labs—combining financial rigor, reversible system design, and minimal editorial interfaces.
+              Open-source software and developer tooling built under the Escher Labs GitHub organization.
             </p>
           </div>
 

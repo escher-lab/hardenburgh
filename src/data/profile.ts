@@ -311,12 +311,12 @@ export const EDUCATION = [
   {
     title: 'MBA · Whitman School of Management, Syracuse University',
     year: '2019',
-    detail: 'Graduated with honors with a 3.941 cumulative GPA, specializing in analytics and finance.',
+    detail: 'Graduated with honors and a 3.941 cumulative GPA, specializing in analytics and finance.',
   },
   {
     title: 'Beta Gamma Sigma',
     year: '2019',
-    detail: 'Inducted into the international business honor society recognizing the top 10% of MBA graduates.',
+    detail: 'Inducted into the international business honor society that recognizes the top 20% of MBA graduates at AACSB-accredited schools.',
   },
 ];
 
@@ -324,16 +324,16 @@ export const CERTIFICATES = [
   {
     title: 'DataCamp Data Literacy Professional',
     year: '2025',
-    detail: 'Communicating data insights, building data culture, and executive data storytelling.',
+    detail: 'Communicating data insights, building data culture, and data storytelling to stakeholders.',
   },
   {
     title: 'Google Cloud Digital Leader',
     year: '2024',
-    detail: 'Broad validation of cloud architecture concepts, AI/data products, and enterprise use cases.',
+    detail: 'Demonstrates command of cloud architecture concepts, AI/data products, and enterprise use cases.',
   },
   {
     title: 'Microsoft Office Specialist: Excel',
     year: '2017',
-    detail: 'Certified proficiency in advanced analytical modeling and spreadsheet automation.',
+    detail: 'Advanced Excel modeling, analysis, and workflow automation.',
   },
 ];
