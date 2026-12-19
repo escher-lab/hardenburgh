@@ -54,12 +54,12 @@ export const PROFILE = {
       label: 'in analytics, business, and technology.',
     },
     {
-      value: '3.941',
-      label: 'cumulative MBA GPA (graduated with honors).',
-    },
-    {
       value: 'Enterprise',
       label: '-scale, AI-powered analytics products at United Rentals.',
+    },
+    {
+      value: '3.941',
+      label: 'cumulative MBA GPA (graduated with honors).',
     },
     {
       value: '3 repos',

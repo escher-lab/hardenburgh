@@ -120,8 +120,8 @@ export function downloadResumePdf(): void {
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
-  doc.setTextColor('#5E5650');
-  const githubLabel = 'github.com/escher-lab';
+  doc.setTextColor('#2563EB');
+  const githubLabel = PROFILE.githubUrl;
   const githubWidth = doc.getTextWidth(githubLabel);
   doc.textWithLink(githubLabel, pageWidth - marginX - githubWidth, y, { url: PROFILE.githubUrl });
 
