@@ -16,11 +16,9 @@ import {
   PROFILE,
   PROJECTS,
   SUPPORTING_EXPERIENCE,
-  type ProjectCaseStudy,
   type SkillGroup,
 } from './data/profile';
 import { TessellationHero } from './components/TessellationHero';
-import { ProjectModal } from './components/ProjectModal';
 import { EscherDivider, ProjectGeometryMark } from './components/EscherMotifs';
 import { downloadResumePdf } from './utils/generateResumePdf';
 
@@ -35,7 +33,6 @@ const NAV_ITEMS = [
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('about');
   const [experienceMode, setExperienceMode] = useState<'outcomes' | 'compact'>('compact');
-  const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null);
   const [contactOpen, setContactOpen] = useState<boolean>(false);
   const [printPreviewOpen, setPrintPreviewOpen] = useState<boolean>(false);
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
@@ -639,36 +636,26 @@ export default function App() {
                 </div>
 
                 <div className="no-print mt-6 flex items-center justify-between gap-4 border-t border-[#DFD8CE] pt-4 dark:border-[#2C2825]">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="whitespace-nowrap shrink-0 text-sm font-semibold text-[#2563EB] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-[#60A5FA]"
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-sm font-semibold text-[#2563EB] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-[#60A5FA]"
                   >
-                    Read case study →
-                  </button>
+                    GitHub
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
 
-                  <div className="flex items-center gap-4">
-                    {project.id === 'escher-lab' && (
-                      <a
-                        href="/escher-labs-avatar.png"
-                        download="escher-labs-github-avatar.png"
-                        className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-xs font-medium text-[#5E5650] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-[#A89E95] dark:hover:text-[#60A5FA]"
-                      >
-                        <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                        Avatar PNG
-                      </a>
-                    )}
-
+                  {project.id === 'escher-lab' && (
                     <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-xs font-medium text-[#5E5650] hover:text-[#181615] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-[#A89E95] dark:hover:text-[#F5F1EB]"
+                      href="/escher-labs-avatar.png"
+                      download="escher-labs-github-avatar.png"
+                      className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-xs font-medium text-[#5E5650] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-[#A89E95] dark:hover:text-[#60A5FA]"
                     >
-                      GitHub
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                      Avatar PNG
                     </a>
-                  </div>
+                  )}
                 </div>
               </article>
             ))}
@@ -704,9 +691,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      {/* Project Case Study Modal */}
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
 
       {/* Contact & Resume Action Modal */}
       {contactOpen && (
