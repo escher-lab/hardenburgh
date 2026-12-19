@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ian Hardenburgh Escher-inspired isometric favicon">
+  <style>
+    .outer-rim { stroke: #181615; }
+    @media (prefers-color-scheme: dark) {
+      .outer-rim { stroke: #E5DFD7; }
+    }
+  </style>
+
+  <!-- Outer isometric cube (transparent canvas) -->
+  <polygon points="32,4 56.25,18 32,32 7.75,18" fill="#FAF8F5" stroke="#181615" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="7.75,18 32,32 32,60 7.75,46" fill="#CFC6BA" stroke="#181615" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="32,32 56.25,18 56.25,46 32,60" fill="#2563EB" stroke="#181615" stroke-width="1.8" stroke-linejoin="round" />
+
+  <!-- Inner inverted Escher depth cutout -->
+  <polygon points="32,19 43.26,25.5 32,32 20.74,25.5" fill="#2563EB" stroke="#181615" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="32,32 20.74,25.5 20.74,38.5 32,45" fill="#181615" stroke="#181615" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="32,32 43.26,25.5 43.26,38.5 32,45" fill="#FAF8F5" stroke="#181615" stroke-width="1.5" stroke-linejoin="round" />
+
+  <!-- Crisp outer contour for light & dark tab legibility -->
+  <polygon
+    class="outer-rim"
+    points="32,4 56.25,18 56.25,46 32,60 7.75,46 7.75,18"
+    fill="none"
+    stroke-width="2.2"
+    stroke-linejoin="round"
+  />
+</svg>
