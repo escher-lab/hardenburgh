@@ -37,17 +37,6 @@ export default function App() {
   const [printPreviewOpen, setPrintPreviewOpen] = useState<boolean>(false);
   const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
 
-  // Automatically follow OS light/dark preference
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const syncTheme = () => {
-      document.documentElement.classList.toggle('dark', media.matches);
-    };
-    syncTheme();
-    media.addEventListener('change', syncTheme);
-    return () => media.removeEventListener('change', syncTheme);
-  }, []);
-
   // Reliable scroll-spy including short bottom sections
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
@@ -645,17 +634,6 @@ export default function App() {
                     GitHub
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
-
-                  {project.id === 'escher-lab' && (
-                    <a
-                      href="/escher-labs-avatar.png"
-                      download="escher-labs-github-avatar.png"
-                      className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-xs font-medium text-[#5E5650] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:text-[#A89E95] dark:hover:text-[#60A5FA]"
-                    >
-                      <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                      Avatar PNG
-                    </a>
-                  )}
                 </div>
               </article>
             ))}

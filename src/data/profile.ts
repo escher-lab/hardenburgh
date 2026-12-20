@@ -82,7 +82,7 @@ export const PRIMARY_EXPERIENCE: ExperienceRole[] = [
       'Drive strategic decision-making across business units by embedding analytics into core operational workflows.',
       'Establish governed CI/CD pipelines across data and analytics products, improving release reliability.',
       'Scale AI-assisted analytics implementation methods throughout the enterprise.',
-      'Coach a multidisciplinary team in Agile/Lean standards and evangelize data literacy standards with stakeholders.',
+      'Coach a multidisciplinary team in Agile/Lean and evangelize data literacy standards with stakeholders.',
     ],
     focusAreas: ['Strategic Analytics', 'AI Enablement', 'Agile Leadership', 'Data Evangelization'],
   },
@@ -139,15 +139,15 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: 'grev',
     name: 'Grev',
-    role: 'Creator & Lead Maintainer',
+    role: 'Creator',
     license: 'Open Source',
     url: 'https://github.com/escher-lab/grev',
-    stack: ['Rust', 'SQLite', 'Tauri', 'React'],
+    stack: ['React', 'Rust', 'SQLite', 'Tauri'],
     tagline: 'A local-first, clean-room successor to GnuCash for everyday money, investments, and small-business books.',
     problem:
       'Legacy desktop accounting tools load entire files into memory, lack undo and audit trails, and rely on dated toolkits glued across four languages.',
     approach:
-      'Keeps each book in a queryable SQLite database powered by a Rust engine, recording every edit as a reversible, hash-chained change set with data-driven reports and local receipt OCR.',
+      'Keeps each book in a queryable SQLite database powered by a Rust engine, recording every edit as a reversible, hash-chained change set with reports and local receipt OCR.',
     highlights: [
       'Exact integer arithmetic, dual value/quantity splits, and calendar posting dates prevent rounding and timezone bugs.',
       'Reversible change sets enable full undo/redo, audit history, strict locked periods, and future multi-device sync.',
@@ -158,10 +158,10 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: 'topside',
     name: 'TOpSide',
-    role: 'Creator & Maintainer',
+    role: 'Creator',
     license: 'MIT OR Apache-2.0',
     url: 'https://github.com/escher-lab/TOpSide',
-    stack: ['Rust', 'Tauri', 'React', 'Windows 11'],
+    stack: ['React', 'Rust', 'Tauri', 'Windows 11'],
     tagline: 'A non-admin Windows 11 companion that explains the PC in plain English and records every change for undo.',
     problem:
       'Windows utility tools often demand admin rights, mutate undocumented registry keys silently, and bundle telemetry with no reliable way to undo changes.',
@@ -180,12 +180,12 @@ export const PROJECTS: ProjectCaseStudy[] = [
     role: 'Author',
     license: 'MIT License',
     url: 'https://github.com/escher-lab/hardenburgh',
-    stack: ['Semantic HTML', 'Modern CSS', 'Zero-Bloat Architecture'],
+    stack: ['React', 'Tailwind CSS', 'TypeScript', 'Vite'],
     tagline: 'The open-source websume architecture behind hardenburgh.me, engineered for accessibility and print.',
     problem:
       'Personal resume sites frequently ship megabytes of framework bloat, fail keyboard/screen-reader audits, and break completely when printed to PDF.',
     approach:
-      'Crafted as a lightweight, semantic, dual-theme digital broadsheet with WCAG-conscious focus states, CSS light-dark tokens, and a Letter-sized print layout.',
+      'Crafted as a lightweight, semantic digital broadsheet with WCAG-conscious focus states, responsive CSS, and a Letter-sized print layout.',
     highlights: [
       'Dedicated print stylesheet transforms the web layout into a crisp, executive PDF resume.',
       'Accessible landmark structure, skip links, and pointer-aware touch targets.',
@@ -196,10 +196,10 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     id: 'escher-lab',
     name: 'Escher Labs',
-    role: 'Organization Founder',
+    role: 'Founder',
     license: 'GitHub Organization',
     url: 'https://github.com/escher-lab',
-    stack: ['TypeScript', 'Python', 'Rust', 'Go'],
+    stack: ['Grev', 'TOpSide', 'hardenburgh'],
     tagline: 'Independent GitHub lab exploring financial software, system governance tools, and tessellated UI.',
     problem:
       'Bridge executive analytics leadership with continuous hands-on software craftsmanship across modern systems and web stacks.',
@@ -272,7 +272,7 @@ export const FULL_SKILL_INDEX: SkillGroup[] = [
   },
   {
     category: 'Process',
-    items: ['Agile', 'AI-DLC', 'CI/CD', 'DevOps', 'Kanban', 'Lean', 'Scrum'],
+    items: ['Agile', 'AI-DLC', 'CI/CD', 'DevOps', 'Kanban', 'Lean', 'PaaS', 'Scrum', 'System Design'],
   },
   {
     category: 'Software',
@@ -282,7 +282,9 @@ export const FULL_SKILL_INDEX: SkillGroup[] = [
       'Apache Airflow',
       'BigQuery',
       'Claude',
+      'Coolify',
       'dbt',
+      'Dokploy',
       'DuckDB',
       'GitHub',
       'GitHub Copilot',
