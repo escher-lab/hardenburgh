@@ -411,7 +411,7 @@ export default function App() {
             {SUPPORTING_EXPERIENCE.map((item) => (
               <article
                 key={item.id}
-                className="print-break-inside-avoid rounded-xl border border-[#DFD8CE] bg-[#F1ECE4]/60 p-5 dark:border-[#2C2825] dark:bg-[#1C1917]"
+                className="print-break-inside-avoid rounded-xl border border-[#DFD8CE] bg-[#FAF8F5] p-5 dark:border-[#2C2825] dark:bg-[#1C1917]"
               >
                 <div className="flex items-baseline justify-between gap-2">
                   <time className="font-mono text-xs text-[#5E5650] dark:text-[#A89E95]">
@@ -541,7 +541,7 @@ export default function App() {
             {EDUCATION.map((edu) => (
               <article
                 key={edu.title}
-                className="print-break-inside-avoid rounded-xl border border-[#DFD8CE] bg-[#F1ECE4]/60 p-6 dark:border-[#2C2825] dark:bg-[#1C1917]"
+                className="print-break-inside-avoid rounded-xl border border-[#DFD8CE] bg-[#FAF8F5] p-6 dark:border-[#2C2825] dark:bg-[#1C1917]"
               >
                 <time className="font-mono text-xs font-medium text-[#5E5650] dark:text-[#A89E95]">
                   {edu.year}
@@ -595,7 +595,7 @@ export default function App() {
             {PROJECTS.map((project) => (
               <article
                 key={project.id}
-                className="print-break-inside-avoid flex flex-col justify-between rounded-xl border border-[#DFD8CE] bg-[#F1ECE4]/60 p-6 transition-colors duration-150 hover:border-[#BEB5A9] dark:border-[#2C2825] dark:bg-[#1C1917] dark:hover:border-[#443E39]"
+                className="print-break-inside-avoid flex flex-col justify-between rounded-xl border border-[#DFD8CE] bg-[#FAF8F5] p-6 transition-colors duration-150 hover:border-[#BEB5A9] dark:border-[#2C2825] dark:bg-[#1C1917] dark:hover:border-[#443E39]"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
