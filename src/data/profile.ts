@@ -268,7 +268,7 @@ export const FULL_SKILL_INDEX: SkillGroup[] = [
   },
   {
     category: 'Design',
-    items: ['Brutalism', 'Illusion', 'Minimalism', 'Swiss Style', 'Tessellation'],
+    items: ['Brutalism', 'Illusion', 'Swiss Minimalism', 'Tessellation'],
   },
   {
     category: 'Process',
